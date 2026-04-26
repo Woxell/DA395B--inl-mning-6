@@ -9,22 +9,16 @@ import './App.css';
 
 function App() {
   const [movies, setMovies] = useState([]);
-
-  const addMovie = (movie) => {
-    setMovies([...movies, movie]);
-  };
-
-  function removeMovie(index) {
-    setMovies(movies.filter((_, i) => i !== index));
-  }
+  const addMovie = movie => setMovies([...movies, movie]);
+  const removeMovie = indexToDelete => setMovies(movies.filter((movie, i) => i !== indexToDelete));
 
   return (
     <MovieApplication>
       <AddMovieForm onAddMovie={addMovie} />
 
       <Movies>
-        {movies.map((movie, index) => (
-          <Movie key={index} title={movie.title} grade={movie.grade} onDelete={() => removeMovie(index)} />
+        {movies.map((m, i) => (
+          <Movie key={i} title={m.title} grade={m.grade} onDelete={() => removeMovie(i)} />
         ))}
       </Movies>
 

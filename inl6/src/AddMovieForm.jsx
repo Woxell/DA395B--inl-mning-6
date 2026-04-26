@@ -1,8 +1,8 @@
 
 function AddMovieForm({ onAddMovie }) {
 
-    const handleSubmit = (event) => {
-        event.preventDefault();
+    function handleSubmit(e) {
+        e.preventDefault();
         const title = document.getElementById('title-field').value;
         const grade = parseInt(document.getElementById('rating-field').value);
         if (title !== '' && grade > 0) {
